@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EduFlow-Check{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@300;400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- ═══ HEADER ═══ -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="logo-wrap">
+                <span class="logo-icon">Edu</span>
+                <div>
+                    <h1 class="logo-title">EduFlow<span class="accent">-Check</span></h1>
+                    <p class="logo-sub">Real-Time Attendance System</p>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="{{ url_for('accueil') }}"
+                    class="nav-link {% if request.endpoint == 'accueil' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('ajouter') }}"
+                    class="nav-link {% if request.endpoint == 'ajouter' %}active{% endif %}">Check-in</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ═══ MAIN CONTENT ═══ -->
+    <main class="main-content">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <!-- ═══ FOOTER ═══ -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>
+                &copy; 2025 <strong>EduFlow-Check</strong> &mdash; Training Center
+            </p>
+            <p class="footer-sub">Developed with Flask</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

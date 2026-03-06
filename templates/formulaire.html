@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Check-in – EduFlow-Check{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Check-in Form</h2>
+</div>
+
+<div class="form-card">
+    <p class="form-desc">Enter your full name below to record your attendance.</p>
+    <form action="{{ url_for('ajouter') }}" method="POST" class="presence-form" autocomplete="off">
+        <div class="field-group">
+            <label for="nom">Full Name</label>
+            <input type="text" id="nom" name="nom" placeholder="e.g., John Doe" required minlength="2" autofocus>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Confirm Attendance</button>
+    </form>
+    <a href="{{ url_for('accueil') }}" class="back-link">← Back to Home</a>
+</div>
+{% endblock %}

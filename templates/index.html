@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Home – EduFlow-Check{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h2 class="page-title">Attendance List</h2>
+    <span class="badge-count">{{ presences|length }} student{% if presences|length > 1 %}s{% endif %}</span>
+</div>
+
+<div class="actions-bar">
+    <a href="{{ url_for('ajouter') }}" class="btn btn-primary">New Check-in</a>
+    <p class="hint">Or quick check-in via: <code>/check-in/&lt;your-name&gt;</code></p>
+</div>
+
+{% if presences %}
+<div class="table-wrapper">
+    <table class="presences-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for etudiant in presences %}
+            <tr>
+                <td class="num">{{ loop.index }}</td>
+                <td class="name">{{ etudiant.nom }}</td>
+                <td><span class="badge-present">Present</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="empty-state">
+    <div class="empty-icon"></div>
+    <h3>No students have checked in yet</h3>
+    <p>Use the form or the <code>/check-in/&lt;name&gt;</code> route to get started.</p>
+    <a href="{{ url_for('ajouter') }}" class="btn btn-primary">Check-in Now</a>
+</div>
+{% endif %}
+{% endblock %}
